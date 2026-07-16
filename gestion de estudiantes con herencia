@@ -1,0 +1,81 @@
+class Estudiante {
+
+    String nombre;
+    int edad;
+    String carrera;
+
+    public Estudiante(String nombre, int edad, String carrera) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.carrera = carrera;
+    }
+
+    public void mostrarInformacion() {
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Edad: " + edad);
+        System.out.println("Carrera: " + carrera);
+    }
+}
+class EstudianteLicenciatura extends Estudiante {
+
+    int semestre;
+
+    public EstudianteLicenciatura(String nombre,
+                                  int edad,
+                                  String carrera,
+                                  int semestre) {
+
+        super(nombre, edad, carrera);
+        this.semestre = semestre;
+    }
+
+    public void mostrarLicenciatura() {
+        mostrarInformacion();
+        System.out.println("Semestre: " + semestre);
+    }
+}
+class EstudiantePosgrado extends Estudiante {
+
+    String especialidad;
+
+    public EstudiantePosgrado(String nombre,
+                              int edad,
+                              String carrera,
+                              String especialidad) {
+
+        super(nombre, edad, carrera);
+        this.especialidad = especialidad;
+    }
+
+    public void mostrarPosgrado() {
+        mostrarInformacion();
+        System.out.println("Especialidad: " + especialidad);
+    }
+}
+public class Main {
+
+    public static void main(String[] args) {
+
+        EstudianteLicenciatura estudiante1 =
+                new EstudianteLicenciatura(
+                        "Juan Pérez",
+                        20,
+                        "Ingeniería en Sistemas",
+                        5);
+
+        EstudiantePosgrado estudiante2 =
+                new EstudiantePosgrado(
+                        "María López",
+                        27,
+                        "Ingeniería de Software",
+                        "Inteligencia Artificial");
+
+        System.out.println("=== Estudiante de Licenciatura ===");
+        estudiante1.mostrarLicenciatura();
+
+        System.out.println();
+
+        System.out.println("=== Estudiante de Posgrado ===");
+        estudiante2.mostrarPosgrado();
+    }
+}
